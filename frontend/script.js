@@ -30,9 +30,9 @@ async function upload() {
 
     if (data.type === "video") {
         document.getElementById("result").innerText =
-            `🎥 Video Result: ${data.label} (Confidence: ${data.confidence}) | Frames: ${data.frames_analyzed}`;
+            `Video Result: ${data.label} (Confidence: ${data.confidence}) | Frames: ${data.frames_analyzed}`;
     } else {
         document.getElementById("result").innerText =
-            `🖼 Image Result: ${data.label} (Confidence: ${data.confidence})`;
+            `Image Result: ${data.label} (Confidence: ${data.confidence})`;
     }
 }

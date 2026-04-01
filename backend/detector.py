@@ -2,17 +2,17 @@ import cv2
 import numpy as np
 from utils import check_noise, check_blur
 
-# 🔍 Texture (skin smoothness / irregularity)
+# Texture (skin smoothness / irregularity)
 def skin_texture_score(image):
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
     return np.std(gray) / 255
 
-# 🔍 Edge artifacts (GAN inconsistencies)
+# Edge artifacts (GAN inconsistencies)
 def edge_artifact_score(image):
     edges = cv2.Canny(image, 100, 200)
     return np.mean(edges) / 255
 
-# 🖼 IMAGE DETECTION
+# IMAGE DETECTION
 def analyze_image(path):
     img = cv2.imread(path)
 
@@ -33,7 +33,7 @@ def analyze_image(path):
         0.25 * edges
     )
 
-    # 🔥 DEMO-SAFE LOGIC
+    # DEMO-SAFE LOGIC
     if fake_score > 0.18:
         label = "Fake"
     elif fake_score < 0.15:
@@ -58,7 +58,7 @@ def analyze_image(path):
     }
 
 
-# 🎥 VIDEO DETECTION
+# VIDEO DETECTION
 def analyze_video(path):
     cap = cv2.VideoCapture(path)
 
@@ -94,7 +94,7 @@ def analyze_video(path):
 
     avg_score = np.mean(scores)
 
-    # 🔥 Same demo-safe logic
+    # Same demo-safe logic
     if avg_score > 0.18:
         label = "Fake"
     elif avg_score < 0.15:
